@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Craving street food? Order mouth-watering burgers, fresh tacos, loaded fries, crispy churros, and cool boba drinks from StreetBites. Quick checkout & live delivery tracking!">
+    <title>StreetBites | Sizzling Street Food & Live Delivery</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="logo-area" id="logo-button">
+                <i class="fa-solid fa-fire-flame-curved logo-icon"></i>
+                <h1 class="brand-title">Street<span>Bites</span></h1>
+            </div>
+            
+            <nav class="nav-links">
+                <a href="#" class="nav-item active" id="nav-menu-btn"><i class="fa-solid fa-utensils"></i> Menu</a>
+                <a href="#" class="nav-item" id="nav-orders-btn"><i class="fa-solid fa-clock-rotate-left"></i> My Orders</a>
+            </nav>
+
+            <div class="search-bar-container">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="food-search-input" placeholder="Search street eats...">
+            </div>
+
+            <div class="header-actions">
+                <button class="cart-btn" id="open-cart-drawer-btn" aria-label="Open shopping cart">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-badge" id="cart-item-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section" id="hero-banner">
+            <video class="hero-video-bg" autoplay loop muted playsinline>
+                <source src="assets/biryani.webm" type="video/webm">
+                Your browser does not support the video tag.
+            </video>
+            <div class="hero-overlay"></div>
+            <div class="hero-text-container">
+                <span class="hero-badge">Sizzling & Fresh Daily</span>
+                <h2>Street Food Crafted <br>With Passion</h2>
+                <p>Taste the streets! From spicy street tacos to cheese-smothered waffle fries, we bring the city's finest street food vendors straight to your doorstep.</p>
+                <button class="hero-cta-btn" id="hero-explore-btn">Explore Menu <i class="fa-solid fa-arrow-right-long"></i></button>
+            </div>
+        </section>
+
+        <!-- Menu/Catalog View -->
+        <section class="menu-view" id="menu-view-container">
+            <!-- Categories Bar -->
+            <div class="category-scroll-container">
+                <button class="category-pill active" id="cat-all" data-category="all">
+                    <i class="fa-solid fa-border-all"></i> All Eats
+                </button>
+                <button class="category-pill" id="cat-mains" data-category="mains">
+                    <i class="fa-solid fa-burger"></i> Sizzling Grills
+                </button>
+                <button class="category-pill" id="cat-sides" data-category="sides">
+                    <i class="fa-solid fa-cheese"></i> Loaded Sides
+                </button>
+                <button class="category-pill" id="cat-desserts" data-category="desserts">
+                    <i class="fa-solid fa-ice-cream"></i> Sweet Treats
+                </button>
+                <button class="category-pill" id="cat-drinks" data-category="drinks">
+                    <i class="fa-solid fa-whiskey-glass"></i> Cool Drinks
+                </button>
+            </div>
+
+            <!-- Food Card Grid -->
+            <div class="food-grid" id="food-items-grid">
+                <!-- Food items will be loaded dynamically by app.js -->
+            </div>
+        </section>
+
+        <!-- My Orders View (Toggled via JS) -->
+        <section class="orders-view hidden" id="orders-view-container">
+            <div class="section-title-row">
+                <h2><i class="fa-solid fa-clock-rotate-left"></i> Your Order History</h2>
+                <button class="text-btn" id="back-to-menu-btn"><i class="fa-solid fa-arrow-left"></i> Back to Menu</button>
+            </div>
+            <div class="orders-list" id="order-history-list">
+                <!-- Order history list will be loaded dynamically by app.js -->
+                <div class="empty-state">
+                    <i class="fa-solid fa-receipt empty-icon"></i>
+                    <h3>No past orders yet</h3>
+                    <p>Craving some delicious street snacks? Start ordering now!</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Cart Slide-out Drawer -->
+    <aside class="cart-drawer" id="cart-drawer-container">
+        <div class="cart-header">
+            <h3><i class="fa-solid fa-bag-shopping"></i> Your Bag</h3>
+            <button class="close-drawer-btn" id="close-cart-drawer-btn" aria-label="Close cart">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="cart-items-wrapper" id="cart-items-list">
+            <!-- Dynamic Cart Items loaded here -->
+            <div class="empty-cart-state">
+                <i class="fa-solid fa-hotdog empty-icon"></i>
+                <p>Your bag is empty. Let's fill it up with savory treats!</p>
+            </div>
+        </div>
+
+        <div class="cart-footer">
+            <div class="cart-summary-line">
+                <span>Subtotal</span>
+                <span id="cart-subtotal">$0.00</span>
+            </div>
+            <div class="cart-summary-line">
+                <span>Delivery Fee</span>
+                <span id="cart-delivery-fee">$0.00</span>
+            </div>
+            <div class="cart-summary-line grand-total">
+                <span>Total</span>
+                <span id="cart-grand-total">$0.00</span>
+            </div>
+
+            <div class="cart-note-container">
+                <label for="cart-note">Add cooking notes:</label>
+                <textarea id="cart-note" placeholder="Extra spicy, no cilantro, sauce on the side..."></textarea>
+            </div>
+
+            <button class="checkout-btn" id="proceed-checkout-btn" disabled>
+                Proceed to Checkout <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Overlay backdrop for drawer and modals -->
+    <div class="overlay" id="app-overlay"></div>
+
+    <!-- Customize Food Modal -->
+    <div class="modal customize-modal" id="customize-item-modal">
+        <button class="close-modal-btn" id="close-customize-modal-btn" aria-label="Close modal">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="modal-body">
+            <div class="modal-image-col">
+                <img id="modal-item-image" src="" alt="Food Item">
+            </div>
+            <div class="modal-content-col">
+                <span class="modal-item-category" id="modal-item-category">Category</span>
+                <h3 id="modal-item-name">Food Title</h3>
+                <p class="modal-item-desc" id="modal-item-description">Delicious descriptions of food item.</p>
+
+                <!-- Options -->
+                <div class="customization-options">
+                    <!-- Spice Level Selection -->
+                    <div class="option-group" id="spice-level-group">
+                        <label class="option-title">Spice Level</label>
+                        <div class="spice-selector">
+                            <label class="spice-option">
+                                <input type="radio" name="spice-level" value="Mild" checked>
+                                <span class="spice-pill">Mild</span>
+                            </label>
+                            <label class="spice-option">
+                                <input type="radio" name="spice-level" value="Medium">
+                                <span class="spice-pill">Medium</span>
+                            </label>
+                            <label class="spice-option">
+                                <input type="radio" name="spice-level" value="Hot">
+                                <span class="spice-pill">Hot 🔥</span>
+                            </label>
+                            <label class="spice-option">
+                                <input type="radio" name="spice-level" value="Insane">
+                                <span class="spice-pill">Insane 💥</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Toppings Selection (Checkboxes) -->
+                    <div class="option-group" id="toppings-group">
+                        <label class="option-title">Add Extra Crunch</label>
+                        <div class="toppings-selector" id="modal-toppings-container">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quantity & Add Button Row -->
+                <div class="modal-footer-row">
+                    <div class="qty-selector">
+                        <button class="qty-btn-minus" id="modal-qty-minus"><i class="fa-solid fa-minus"></i></button>
+                        <span class="qty-value" id="modal-qty-val">1</span>
+                        <button class="qty-btn-plus" id="modal-qty-plus"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                    <button class="add-to-cart-action-btn" id="modal-add-to-cart-btn">
+                        Add to Bag &bull; <span id="modal-item-total-price">$0.00</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal checkout-modal" id="checkout-modal">
+        <button class="close-modal-btn" id="close-checkout-modal-btn" aria-label="Close modal">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="checkout-modal-container">
+            <h2><i class="fa-solid fa-truck-ramp-box"></i> Checkout Details</h2>
+            <form id="checkout-form" class="checkout-form">
+                <div class="form-row-double">
+                    <div class="form-group">
+                        <label for="checkout-name">Full Name *</label>
+                        <input type="text" id="checkout-name" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="checkout-phone">Phone Number *</label>
+                        <input type="tel" id="checkout-phone" placeholder="+1 (555) 019-2834" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="checkout-address">Delivery Address *</label>
+                    <input type="text" id="checkout-address" placeholder="123 Sizzling Street, Foodie District" required>
+                </div>
+
+                <div class="form-row-double">
+                    <div class="form-group">
+                        <label for="checkout-payment">Payment Method *</label>
+                        <select id="checkout-payment" required>
+                            <option value="card">Credit / Debit Card</option>
+                            <option value="upi">UPI / Digital Wallet</option>
+                            <option value="cash">Cash on Delivery</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="checkout-service">Service Option *</label>
+                        <select id="checkout-service" required>
+                            <option value="delivery">Instant Delivery ($2.99)</option>
+                            <option value="pickup">Self Pickup (Free)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="order-summary-box">
+                    <h4>Order Summary</h4>
+                    <div class="summary-list" id="checkout-items-summary">
+                        <!-- Populated by JS -->
+                    </div>
+                    <div class="summary-total-row">
+                        <span>Grand Total:</span>
+                        <strong id="checkout-grand-total">$0.00</strong>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-order-btn" id="submit-order-action-btn">
+                    Place Sizzling Order <i class="fa-solid fa-fire"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Live Tracking Modal -->
+    <div class="modal tracking-modal" id="tracking-modal">
+        <div class="tracking-modal-content">
+            <div class="success-animation">
+                <div class="check-icon-circle">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+            </div>
+            
+            <h2>Your Food is on the Grill!</h2>
+            <p class="order-id-label">Order ID: <span id="tracking-order-id">#STB-83921</span></p>
+
+            <!-- Tracking Timeline -->
+            <div class="tracking-timeline">
+                <div class="tracking-progress-bar">
+                    <div class="tracking-progress-fill" id="tracking-fill-bar"></div>
+                </div>
+                
+                <div class="tracking-step active" id="step-received">
+                    <div class="step-circle"><i class="fa-solid fa-receipt"></i></div>
+                    <span class="step-label">Order Received</span>
+                </div>
+                <div class="tracking-step" id="step-cooking">
+                    <div class="step-circle"><i class="fa-solid fa-fire-burner"></i></div>
+                    <span class="step-label">Grilling & Packing</span>
+                </div>
+                <div class="tracking-step" id="step-delivery">
+                    <div class="step-circle"><i class="fa-solid fa-motorcycle"></i></div>
+                    <span class="step-label">On the Road</span>
+                </div>
+                <div class="tracking-step" id="step-arrived">
+                    <div class="step-circle"><i class="fa-solid fa-house-chimney-user"></i></div>
+                    <span class="step-label">Delivered!</span>
+                </div>
+            </div>
+
+            <div class="tracking-eta-box">
+                <i class="fa-solid fa-clock"></i>
+                <div>
+                    <h5>Estimated Delivery Time</h5>
+                    <p id="tracking-eta">15 - 25 mins</p>
+                </div>
+            </div>
+
+            <button class="track-close-btn" id="tracking-close-btn">
+                Close & Track Order
+            </button>
+        </div>
+    </div>
+
+    <!-- App Footer -->
+    <footer class="app-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="logo-area">
+                    <i class="fa-solid fa-fire-flame-curved logo-icon"></i>
+                    <h3>Street<span>Bites</span></h3>
+                </div>
+                <p>Bringing premium, vendor-fresh street food right to your doorstep. Experience restaurant-quality flavors with street-level passion.</p>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links-col">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="#" id="footer-menu-link">Our Menu</a></li>
+                    <li><a href="#" id="footer-orders-link">Track Orders</a></li>
+                    <li><a href="#">Popular Areas</a></li>
+                    <li><a href="#">Vendor Program</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links-col">
+                <h4>Contact Us</h4>
+                <ul>
+                    <li><span class="contact-info-item"><i class="fa-solid fa-envelope"></i> support@streetbites.com</span></li>
+                    <li><span class="contact-info-item"><i class="fa-solid fa-phone"></i> +1 (800) 555-BITE</span></li>
+                    <li><span class="contact-info-item"><i class="fa-solid fa-map-pin"></i> 100 Gourmet Plaza, NYC</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 StreetBites Inc. All rights reserved. Created with love for food lovers.</p>
+        </div>
+    </footer>
+
+    <!-- App JS -->
+    <script src="app.js"></script>
+</body>
+</html>
